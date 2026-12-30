@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>io.github.pleezon</groupId>
+    <artifactId>jtinyembed-parent</artifactId>
+    <version>0.1.0</version>
+  </parent>
+
+  <artifactId>jtinyembed-models</artifactId>
+  <packaging>pom</packaging>
+  <name>jTinyEmbed models</name>
+  <description>Parent of the jtinyembed-model-* artifacts.</description>
+
+  <!-- Maintained by tools/build_model.py. -->
+  <modules>
+    <module>de</module>
+    <module>de-en</module>
+    <module>en</module>
+  </modules>
+
+  <dependencies>
+    <!-- So that users only need to depend on a model. -->
+    <dependency>
+      <groupId>io.github.pleezon</groupId>
+      <artifactId>jtinyembed</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+
+  <!-- Every model contains the shared notices and runs the shared test against its own reference data. -->
+  <build>
+    <resources>
+      <resource>
+        <directory>${project.basedir}/src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/../shared/META-INF</directory>
+        <targetPath>META-INF</targetPath>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/../..</directory>
+        <includes>
+          <include>LICENSE</include>
+        </includes>
+        <targetPath>META-INF</targetPath>
+      </resource>
+    </resources>
+    <testSourceDirectory>${project.basedir}/../shared/java</testSourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <model.name>${model.name}</model.name>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>release</id>
+      <!-- Models contain no code, but Maven Central requires these jars, so they only hold a README. -->
+      <properties>
+        <maven.source.skip>true</maven.source.skip>
+        <maven.javadoc.skip>true</maven.javadoc.skip>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>placeholder-sources</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+                <configuration>
+                  <classifier>sources</classifier>
+                  <classesDirectory>${project.basedir}/../shared/placeholder</classesDirectory>
+                  <skipIfEmpty>true</skipIfEmpty> <!-- for this parent itself -->
+                </configuration>
+              </execution>
+              <execution>
+                <id>placeholder-javadoc</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+                <configuration>
+                  <classifier>javadoc</classifier>
+                  <classesDirectory>${project.basedir}/../shared/placeholder</classesDirectory>
+                  <skipIfEmpty>true</skipIfEmpty> <!-- for this parent itself -->
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

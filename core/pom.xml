@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>io.github.pleezon</groupId>
+    <artifactId>jtinyembed-parent</artifactId>
+    <version>0.1.0</version>
+  </parent>
+
+  <artifactId>jtinyembed</artifactId>
+  <name>jTinyEmbed</name>
+  <description>Zero-dependency semantic text embeddings for Java 8+. Needs a jtinyembed-model-* artifact.</description>
+
+  <properties>
+    <module.name>io.github.pleezon.tinyembed</module.name>
+  </properties>
+
+  <build>
+    <resources>
+      <resource>
+        <directory>${project.basedir}/..</directory>
+        <includes>
+          <include>LICENSE</include>
+        </includes>
+        <targetPath>META-INF</targetPath>
+      </resource>
+    </resources>
+  </build>
+</project>
